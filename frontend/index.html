@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>webPan - 免费网盘资源分享</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <strong class="brand">webPan</strong>
+        <span>免费网盘资源分享</span>
+      </div>
+      <nav>
+        <button class="nav-btn active" data-view="home">资源库</button>
+        <button class="nav-btn" data-view="admin">快速发布</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>百度网盘、夸克网盘资源统一整理</h1>
+          <p>后台粘贴分享文本，系统自动识别链接和提取码；前台按分类免费展示给用户。</p>
+        </div>
+        <div class="hero-stats">
+          <span id="resource-count">0</span>
+          <small>已收录资源</small>
+        </div>
+      </section>
+
+      <section id="home-view" class="view">
+        <div class="toolbar">
+          <div class="search-box">
+            <input id="search-input" type="search" placeholder="搜索资源标题、简介、标签" />
+          </div>
+          <div id="category-tabs" class="tabs"></div>
+        </div>
+        <div id="resource-list" class="resource-list"></div>
+      </section>
+
+      <section id="admin-view" class="view hidden">
+        <div class="admin-layout">
+          <form id="quick-form" class="panel">
+            <h2>手机快速发布</h2>
+            <label>
+              <span>粘贴网盘分享文本</span>
+              <textarea id="raw-text" rows="8" placeholder="例如：我用夸克网盘分享了「剪辑教程合集」 链接：https://pan.quark.cn/s/xxxx&#10;或：链接：https://pan.baidu.com/s/xxxx 提取码：abcd"></textarea>
+            </label>
+            <div id="auto-preview" class="auto-preview hidden"></div>
+            <label>
+              <span>标题，可自动识别</span>
+              <input id="title-input" type="text" placeholder="留空则从分享文本识别" />
+            </label>
+            <label>
+              <span>分类</span>
+              <select id="category-select"></select>
+            </label>
+            <label>
+              <span>简介</span>
+              <textarea id="description-input" rows="3" placeholder="留空则自动生成简短描述"></textarea>
+            </label>
+            <label>
+              <span>标签</span>
+              <input id="tags-input" type="text" placeholder="例如：教程,设计,软件" />
+            </label>
+            <button type="submit">发布资源</button>
+            <p id="form-message" class="message"></p>
+          </form>
+
+          <aside class="panel helper">
+            <h2>自动识别规则</h2>
+            <p>支持识别百度网盘、夸克网盘链接，以及“提取码 / 密码 / code”。</p>
+            <p>标题会优先从「书名号」或《书名号》中提取，分类可选择“自动分类”。</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <template id="resource-card-template">
+      <article class="resource-card">
+        <div class="resource-main">
+          <div class="resource-meta">
+            <span class="category-pill"></span>
+            <span class="views"></span>
+          </div>
+          <h2></h2>
+          <p class="description"></p>
+          <div class="tags"></div>
+        </div>
+        <div class="disk-actions"></div>
+      </article>
+    </template>
+
+    <div id="wechat-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="wechat-title">
+      <div class="modal-card">
+        <button id="modal-close" class="modal-close" type="button" aria-label="关闭">×</button>
+        <h2 id="wechat-title">微信扫码后显示提取码</h2>
+        <p>请使用微信扫描下方二维码，完成关注或验证后点击确认。</p>
+        <div class="qr-box">
+          <div class="qr-pattern"></div>
+          <strong>微信扫码</strong>
+        </div>
+        <div id="code-result" class="code-result hidden"></div>
+        <div class="modal-actions">
+          <button id="scan-confirm" type="button">我已扫码，显示提取码</button>
+          <button id="copy-code" class="secondary hidden" type="button">复制提取码</button>
+        </div>
+        <small>当前为演示验证流程，正式上线可接入微信公众号扫码回调自动确认。</small>
+      </div>
+    </div>
+
+    <div id="unlock-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="unlock-title">
+      <div class="modal-card">
+        <button id="unlock-close" class="modal-close" type="button" aria-label="关闭">×</button>
+        <h2 id="unlock-title">免费次数已用完</h2>
+        <p>同一个 IP 只能免费提取一次链接。继续提取请先完成微信扫码注册，或看广告解锁。</p>
+        <div class="qr-box">
+          <div class="qr-pattern"></div>
+          <strong>微信扫码注册</strong>
+        </div>
+        <div class="modal-actions">
+          <button id="unlock-wechat" type="button">我已扫码注册，继续提取</button>
+          <button id="unlock-ad" class="secondary" type="button">看广告解锁链接</button>
+        </div>
+        <small>当前是演示流程；正式上线可接入微信扫码回调或广告平台回调自动校验。</small>
+      </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
